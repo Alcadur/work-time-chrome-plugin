@@ -3,6 +3,7 @@ import './components/TrackerForm.js';
 import './components/TrackerLogs.js';
 import './components/TrackerFilter.js';
 import "./components/TrackerExport.js"
+import "./components/TrackerFavorites.js"
 import { EventBus, EVENTS } from "./events.js";
 
 const template = document.createElement('template');
@@ -19,6 +20,7 @@ template.innerHTML = `
     
       <button type="button" id="openLogsBtn">Open log list in a new window</button>
       <button type="button" id="csvViewBtn" title="CSV view">CSV</button>
+      <button type="button" id="favoritesViewBtn" title="Favorite tasks">⭐ Favorites</button>
     
       <tracker-logs id="logsTable"></tracker-logs>
     </div>
@@ -46,6 +48,7 @@ class JiraTimeTracker extends HTMLElement {
   cacheDOM() {
     this.openLogsBtn = this.shadowRoot.getElementById('openLogsBtn');
     this.csvViewBtn = this.shadowRoot.getElementById('csvViewBtn');
+    this.favoritesViewBtn = this.shadowRoot.getElementById('favoritesViewBtn');
     this.mainView = this.shadowRoot.getElementById('mainView');
     this.backToMainViewBtn = this.shadowRoot.getElementById('backToMainView');
     this.extraViewContent = this.shadowRoot.getElementById('extraViewContent');
@@ -60,6 +63,13 @@ class JiraTimeTracker extends HTMLElement {
       this.mainView.classList.add('extra-view');
       this.extraViewContent.innerHTML = `
         <tracker-export></tracker-export>
+      `;
+    });
+
+    this.favoritesViewBtn.addEventListener('click', () => {
+      this.mainView.classList.add('extra-view');
+      this.extraViewContent.innerHTML = `
+        <tracker-favorites></tracker-favorites>
       `;
     });
 

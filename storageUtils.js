@@ -12,3 +12,9 @@ export const getActiveTask = () => JSON.parse(localStorage.getItem(ACTIVE_TASK_K
 export const saveActiveTask = (task) => localStorage.setItem(ACTIVE_TASK_KEY, JSON.stringify(task));
 
 export const clearActiveTask = () => localStorage.removeItem(ACTIVE_TASK_KEY);
+
+const FAVORITE_TASKS_KEY = 'jira_favorite_tasks';
+
+export const getFavoriteTasks = () => JSON.parse(localStorage.getItem(FAVORITE_TASKS_KEY)) || [];
+
+export const saveFavoriteTasks = (favorites) => localStorage.setItem(FAVORITE_TASKS_KEY, JSON.stringify(favorites));

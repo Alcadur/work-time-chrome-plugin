@@ -13,7 +13,9 @@ export const EVENTS = {
     logReRender: 'log-re-render',
 
     filterClear: 'filter-clear',
-    filterChanged: 'filter-changed'
+    filterChanged: 'filter-changed',
+
+    favoritesChanged: 'favorites-changed'
 }
 
 

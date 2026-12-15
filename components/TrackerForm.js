@@ -2,6 +2,7 @@ import { EventBus, EVENTS } from "../events.js";
 import {
     clearActiveTask,
     getActiveTask,
+    getFavoriteTasks,
     getWorklog,
     getWorklogs,
     saveActiveTask,
@@ -25,6 +26,32 @@ template.innerHTML = `
       width: auto;
       padding: 0;
     }
+
+    .favorite-tasks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .favorite-tasks:empty {
+      display: none;
+    }
+
+    .favorite-chip {
+      background-color: #f4f5f7;
+      color: #42526e;
+      border: 1px solid #dfe1e6;
+      border-radius: 12px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .favorite-chip:hover {
+      background-color: #deebff;
+      border-color: #4c9aff;
+      color: var(--main-color);
+    }
   </style>
 
   <form id="timeForm">
@@ -33,6 +60,7 @@ template.innerHTML = `
     <div id="taskFields">
       <label>Task (ex. XYZ-123):</label>
       <input type="text" id="taskKey" placeholder="XYZ-123" required>
+      <div id="favoriteTasks" class="favorite-tasks"></div>
 
       <label>Start:</label>
       <input type="datetime-local" id="workDate" required>
@@ -71,13 +99,34 @@ class TrackerForm extends HTMLElement {
         this.workDateInput.value = getDateTimeFieldFormat(new Date());
         this.activeTask = getActiveTask();
         this.updateActiveView();
+        this.renderFavoriteTasks();
         this.fetchActiveJiraTask();
+    }
+
+    // Renders favorite tasks as quick-pick chips under the "Task" field
+    renderFavoriteTasks() {
+        this.favoriteTasks.innerHTML = '';
+
+        getFavoriteTasks().forEach((favorite) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'favorite-chip';
+            chip.textContent = favorite.name;
+            chip.title = favorite.task;
+            chip.addEventListener('click', () => {
+                this.taskKeyInput.value = favorite.task;
+                this.taskKeyInput.focus();
+            });
+
+            this.favoriteTasks.appendChild(chip);
+        });
     }
 
     cacheDOM() {
         this.form = this.shadowRoot.getElementById('timeForm');
         this.taskFields = this.shadowRoot.getElementById('taskFields');
         this.taskKeyInput = this.shadowRoot.getElementById('taskKey');
+        this.favoriteTasks = this.shadowRoot.getElementById('favoriteTasks');
         this.manualTimeInput = this.shadowRoot.getElementById('manualTime');
         this.manualEndDateInput = this.shadowRoot.getElementById('manualEndDate');
         this.editTimeDiv = this.shadowRoot.getElementById('editTimeDiv');
@@ -105,6 +154,7 @@ class TrackerForm extends HTMLElement {
         EventBus.subscribe(EVENTS.logEdit, (index) => this.startEdit(index));
         EventBus.subscribe(EVENTS.logSelect, (index) => this.setTaskName(index));
         EventBus.subscribe(EVENTS.logCancelEdit, () => this.cancelEdit());
+        EventBus.subscribe(EVENTS.favoritesChanged, () => this.renderFavoriteTasks());
     }
 
     get editIndex() {

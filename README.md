@@ -14,6 +14,7 @@
 - Edit / delete log
 - Log history
 - Export logs to CSV (Tempo import format)
+- Favorite tasks (quick pick under the "Task" field)
 
 ### How to use
 
@@ -96,3 +97,13 @@ The file follows the [Tempo import format](https://help.tempo.io/timetracker/lat
 - **Comment** – text between `>>` and `<<` (`>>My coment<<`)
 
 Logs without a Jira issue key and unfinished logs are skipped.
+
+#### Favorite tasks
+
+- Click on the extension icon
+- Click "⭐ Favorites"
+- Enter "Custom name" (label shown in the form) and "Task" (value inserted into the "Task" field)
+- Click "Add favorite"
+- Go back – the favorites are shown as buttons under the "Task" field; click one to fill the field
+
+Favorites can be deleted from the same view.
